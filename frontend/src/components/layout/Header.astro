@@ -1,0 +1,93 @@
+---
+import { site } from '../../config/site';
+import { links } from '../../config/links';
+import ExtLink from '../ui/ExtLink.astro';
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="header__brand" href="/">
+      <span class="header__logo" aria-hidden="true"></span>
+      <span class="header__name">{site.productName}</span>
+    </a>
+    <nav class="header__nav" aria-label="主导航">
+      <a href="/#product">产品</a>
+      <a href={links.docs}>文档</a>
+      <ExtLink href={links.productRepo}>GitHub</ExtLink>
+    </nav>
+    <a class="btn btn--primary header__cta" href={links.quickStart}>
+      快速开始
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-height);
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 24px;
+  }
+
+  .header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    color: var(--color-fg);
+  }
+
+  .header__logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background:
+      radial-gradient(circle at 50% 50%, #fff 0 18%, transparent 19%),
+      linear-gradient(135deg, #165dff, #0e42d2);
+  }
+
+  .header__name {
+    font-family: var(--font-brand);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .header__nav a {
+    color: var(--color-fg-muted);
+  }
+
+  .header__nav a:hover {
+    color: var(--color-accent);
+  }
+
+  .header__cta {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 860px) {
+    .header__nav {
+      display: none;
+    }
+  }
+</style>

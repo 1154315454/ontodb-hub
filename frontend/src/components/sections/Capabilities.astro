@@ -1,0 +1,67 @@
+---
+import { home } from '../../copy/zh/home';
+
+const { capabilities } = home;
+---
+
+<section class="section capabilities" id={capabilities.id}>
+  <div class="container">
+    <h2 class="section__title">{capabilities.title}</h2>
+    <p class="section__support">{capabilities.support}</p>
+    <ol class="capabilities__list">
+      {
+        capabilities.items.map((item, i) => (
+          <li>
+            <span class="capabilities__index">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .capabilities {
+    background: var(--color-bg-soft);
+  }
+
+  .capabilities__list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 880px;
+  }
+
+  .capabilities__list li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px;
+    padding: 28px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .capabilities__list li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .capabilities__index {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-accent);
+    padding-top: 4px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+
+  li p {
+    color: var(--color-fg-muted);
+    max-width: 40rem;
+  }
+</style>

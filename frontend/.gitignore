@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+.astro/
+
+# 由 pnpm sync:docs 从 ontodb-docs 生成
+src/content/docs/docs/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs / cache
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/

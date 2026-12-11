@@ -1,0 +1,4 @@
+# pnpm：允许 Astro 依赖的构建脚本（esbuild / sharp）
+allowBuilds:
+  esbuild: true
+  sharp: true

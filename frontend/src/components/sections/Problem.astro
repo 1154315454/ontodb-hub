@@ -1,0 +1,89 @@
+---
+import { home } from '../../copy/zh/home';
+
+const { problem } = home;
+---
+
+<section class="section problem" id={problem.id}>
+  <div class="container">
+    <h2 class="section__title">{problem.title}</h2>
+    <p class="section__support">{problem.support}</p>
+    <div class="problem__grid">
+      {
+        problem.items.map((item, i) => (
+          <article class="problem__card">
+            <span class="problem__index">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="problem__title">{item.title}</h3>
+            <p class="problem__body">{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem {
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .problem__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .problem__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 28px 24px 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 35, 80, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .problem__card:hover {
+    border-color: #c6d9ff;
+    box-shadow: 0 8px 24px rgba(22, 93, 255, 0.08);
+  }
+
+  .problem__index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: var(--color-accent-soft);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .problem__title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .problem__body {
+    margin: 0;
+    color: var(--color-fg-muted);
+    font-size: 14px;
+    line-height: 1.75;
+    flex: 1;
+  }
+
+  @media (max-width: 900px) {
+    .problem__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

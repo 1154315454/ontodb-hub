@@ -1,0 +1,102 @@
+---
+import { site } from '../../config/site';
+import { links } from '../../config/links';
+import ExtLink from '../ui/ExtLink.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand">{site.productName}</p>
+      <p class="footer__tag">本体内核嵌入的多模态语义数据库</p>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <p class="footer__label">资源</p>
+        <a href={links.docs}>文档</a>
+        <a href={links.quickStart}>快速入门</a>
+        <a href={links.compare}>比较</a>
+      </div>
+      <div>
+        <p class="footer__label">社区</p>
+        <ExtLink href={links.productRepo}>GitHub</ExtLink>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__meta">
+    <span>© {year} {site.productName}</span>
+    <span>ontodb · ontodb-docs · ontodb-hub</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: 56px 32px;
+    background: #0b1a33;
+    color: #c9d4e5;
+  }
+
+  .footer__inner {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .footer__brand {
+    font-family: var(--font-brand);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .footer__tag {
+    color: #8fa0b8;
+    max-width: 28rem;
+  }
+
+  .footer__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .footer__cols a {
+    display: block;
+    color: #8fa0b8;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .footer__cols a:hover {
+    color: #fff;
+  }
+
+  .footer__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .footer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    color: #6f8099;
+  }
+
+  @media (max-width: 720px) {
+    .footer__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

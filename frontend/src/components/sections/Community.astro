@@ -1,0 +1,32 @@
+---
+import { home } from '../../copy/zh/home';
+import { links } from '../../config/links';
+import ExtLink from '../ui/ExtLink.astro';
+
+const { community } = home;
+---
+
+<section class="section community" id={community.id}>
+  <div class="container">
+    <h2 class="section__title">{community.title}</h2>
+    <p class="section__support">{community.support}</p>
+    <div class="community__actions">
+      <ExtLink class="btn btn--primary" href={links.productRepo}>
+        前往 GitHub
+      </ExtLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .community {
+    background: var(--color-bg-soft);
+  }
+
+  .community__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import { home } from '../../copy/zh/home';
+import ExtLink from '../ui/ExtLink.astro';
+
+const { getStarted } = home;
+---
+
+<section class="section" id={getStarted.id}>
+  <div class="container get-started">
+    <h2 class="section__title">{getStarted.title}</h2>
+    <p class="section__support">{getStarted.support}</p>
+    <div class="get-started__cta">
+      <ExtLink class="btn btn--primary" href={getStarted.cta.href}>
+        {getStarted.cta.label}
+      </ExtLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .get-started__cta {
+    display: flex;
+    justify-content: center;
+  }
+</style>

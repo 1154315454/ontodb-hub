@@ -1,0 +1,37 @@
+:root {
+  /* 中文技术官网常见：白底 + 科技蓝，避开奶油绿 / AI 紫 */
+  --color-bg: #ffffff;
+  --color-bg-soft: #f5f8fc;
+  --color-bg-elevated: #eef3f9;
+  --color-fg: #1d2129;
+  --color-fg-muted: #4e5969;
+  --color-accent: #165dff;
+  --color-accent-hover: #0e42d2;
+  --color-accent-soft: rgba(22, 93, 255, 0.08);
+  --color-border: #e5e6eb;
+  --color-hero-base: #f0f5ff;
+  --color-on-accent: #ffffff;
+
+  --font-display: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', ui-monospace, monospace;
+  --font-brand: 'Syne', 'Noto Sans SC', sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  --width-content: 1160px;
+  --header-height: 64px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-btn: 6px;
+}

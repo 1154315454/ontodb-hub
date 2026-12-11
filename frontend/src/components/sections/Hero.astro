@@ -1,0 +1,120 @@
+---
+import { home } from '../../copy/zh/home';
+import ExtLink from '../ui/ExtLink.astro';
+import HeroArt from '../visual/HeroArt.astro';
+
+const { hero } = home;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__eyebrow motion-fade-up">
+        <span class="hero__brand-inline">{hero.brand}</span>
+        <span aria-hidden="true">·</span>
+        {hero.eyebrow}
+      </p>
+      <h1 id="hero-title" class="hero__headline motion-fade-up-delay">
+        {hero.headline}
+      </h1>
+      <p class="hero__support motion-fade-up-delay">{hero.support}</p>
+      <div class="hero__cta motion-fade-up-delay-2">
+        <ExtLink class="btn btn--primary" href={hero.primaryCta.href}>
+          {hero.primaryCta.label}
+        </ExtLink>
+        <ExtLink class="btn btn--ghost" href={hero.secondaryCta.href}>
+          {hero.secondaryCta.label}
+        </ExtLink>
+        <ExtLink class="btn btn--text" href={hero.tertiaryCta.href}>
+          {hero.tertiaryCta.label}
+          <span aria-hidden="true">↗</span>
+        </ExtLink>
+      </div>
+    </div>
+    <div class="hero__visual motion-fade-up-delay">
+      <HeroArt />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    background:
+      radial-gradient(ellipse 70% 60% at 85% 20%, rgba(22, 93, 255, 0.12), transparent 60%),
+      linear-gradient(180deg, #f0f5ff 0%, #ffffff 72%);
+    padding-block: 56px 72px;
+    min-height: calc(100svh - var(--header-height));
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero__eyebrow {
+    margin: 0 0 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .hero__brand-inline {
+    font-family: var(--font-brand);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .hero__headline {
+    margin: 0 0 20px;
+    font-size: clamp(34px, 4.2vw, 48px);
+    line-height: 1.28;
+    max-width: 10em;
+  }
+
+  .hero__support {
+    margin: 0 0 32px;
+    color: var(--color-fg-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 34em;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .hero__visual {
+    min-width: 0;
+  }
+
+  @media (max-width: 960px) {
+    .hero {
+      min-height: auto;
+      padding-block: 40px 56px;
+    }
+
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .hero__headline {
+      max-width: none;
+    }
+  }
+</style>

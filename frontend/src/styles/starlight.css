@@ -1,0 +1,11 @@
+/* 与官网科技蓝对齐的轻量覆盖 */
+:root {
+  --sl-color-accent-low: #e8f0ff;
+  --sl-color-accent: #165dff;
+  --sl-color-accent-high: #0e42d2;
+}
+
+/* 已关闭主题切换：去掉 GitHub 图标后多余分隔线 */
+.social-icons::after {
+  display: none;
+}

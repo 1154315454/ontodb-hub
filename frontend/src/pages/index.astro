@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import Problem from '../components/sections/Problem.astro';
+import Capabilities from '../components/sections/Capabilities.astro';
+import GetStarted from '../components/sections/GetStarted.astro';
+import Community from '../components/sections/Community.astro';
+---
+
+<BaseLayout>
+  <Header />
+  <main>
+    <Hero />
+    <Problem />
+    <Capabilities />
+    <GetStarted />
+    <Community />
+  </main>
+  <Footer />
+</BaseLayout>
