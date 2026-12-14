@@ -1,4 +1,8 @@
-# pnpm：允许 Astro 依赖的构建脚本（esbuild / sharp）
+# 单包仓库也需声明 packages，否则 CI 报 packages field missing or empty
+packages:
+  - '.'
+
+# 允许 Astro 依赖的构建脚本（esbuild / sharp）
 allowBuilds:
   esbuild: true
   sharp: true
