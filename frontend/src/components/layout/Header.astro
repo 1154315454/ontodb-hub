@@ -6,12 +6,12 @@ import ExtLink from '../ui/ExtLink.astro';
 
 <header class="header">
   <div class="container header__inner">
-    <a class="header__brand" href="/">
+    <a class="header__brand" href={links.home}>
       <span class="header__logo" aria-hidden="true"></span>
       <span class="header__name">{site.productName}</span>
     </a>
     <nav class="header__nav" aria-label="主导航">
-      <a href="/#product">产品</a>
+      <a href={`${links.home}#product`}>产品</a>
       <a href={links.docs}>文档</a>
       <ExtLink href={links.productRepo}>GitHub</ExtLink>
     </nav>

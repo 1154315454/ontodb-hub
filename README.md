@@ -82,6 +82,24 @@ pnpm dev         # http://localhost:4321（会先 sync:docs）
 
 ---
 
+## GitHub Pages
+
+推送到 `main` 后，Actions 会构建并部署静态站。
+
+- 预览地址：https://1154315454.github.io/ontodb-hub/
+- Workflow：[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)
+- 首次启用：仓库 **Settings → Pages → Source** 选 **GitHub Actions**
+
+本地模拟 Pages 子路径构建：
+
+```bash
+cd frontend
+SITE_URL=https://1154315454.github.io BASE_PATH=/ontodb-hub/ pnpm build
+SITE_URL=https://1154315454.github.io BASE_PATH=/ontodb-hub/ pnpm preview
+```
+
+---
+
 ## 贡献
 
 | 改什么 | 去哪 |

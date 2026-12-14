@@ -3,12 +3,16 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { docsSidebar } from './src/config/docs-sidebar.mjs';
 
+// 本地默认根路径；GitHub Pages 构建时由 CI 注入 SITE_URL / BASE_PATH
+// base 统一带尾斜杠，避免 import.meta.env.BASE_URL 与路径拼接丢 `/`
+const site = process.env.SITE_URL || undefined;
+const rawBase = process.env.BASE_PATH || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
 // https://astro.build/config
 export default defineConfig({
-  // 正式域名确定后填写，例如 https://ontodb.org
-  // site: 'https://example.com',
-  // 若部署到 GitHub Pages 子路径，取消注释并修改：
-  // base: '/ontodb-hub/',
+  site,
+  base,
   output: 'static',
   devToolbar: {
     enabled: false,
